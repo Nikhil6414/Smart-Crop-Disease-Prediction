@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Crop Analysis</title>
+    <link rel="stylesheet" href="/crop.css" />
+  </head>
+  <body>
+    <nav>
+      <h1><i class="ri-gemini-fill"></i>TechnovatE</h1>
+    </nav>
+
+    <div class="center">
+      <h2>Upload Crop Image</h2>
+      <form action="/analyze" method="POST" enctype="multipart/form-data">
+        <label for="cropName">Crop Name:</label>
+        <input type="text" name="cropName" id="cropName" required />
+
+        <label for="cropImage">Upload Image:</label>
+        <input
+          type="file"
+          name="cropImage"
+          id="cropImage"
+          accept="image/*"
+          required
+        />
+
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  </body>
+</html>

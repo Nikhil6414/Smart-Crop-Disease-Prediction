@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title || "Login - TechnovatE" %></title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/main.css" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: sans-serif;
+      }
+
+      body {
+        width: 100%;
+        height: 100%;
+        background-color: #111;
+      }
+
+      .main {
+        width: 100%;
+        min-height: 100vh;
+      }
+
+      section.section1 {
+        height: 100%;
+        width: 100%;
+        position: relative;
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 70px;
+        color: white;
+      }
+
+      .part2 {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+      }
+
+      nav h1 {
+        font-size: 50px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      nav h1 i {
+        rotate: 45deg;
+        display: inline-block;
+        font-size: 55px;
+      }
+
+      nav h4 {
+        font-size: 25px;
+        font-weight: 500;
+      }
+
+      nav h4 a {
+        color: white;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      nav button {
+        padding: 15px 20px;
+        font-size: 20px;
+        border-radius: 5px;
+        font-weight: 600;
+        border: 1px solid white;
+        background-color: transparent;
+        color: white;
+        margin-bottom: 5px;
+      }
+
+      nav button a {
+        text-decoration: none;
+        color: white;
+        cursor: pointer;
+      }
+
+      .login-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: calc(100vh - 100px);
+        padding: 20px;
+      }
+
+      .login-box {
+        background-color: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        padding: 40px;
+        width: 100%;
+        max-width: 400px;
+        box-shadow: 0 15px 25px rgba(0, 0, 0, 0.5);
+        color: #fff;
+      }
+
+      .login-box h2 {
+        margin: 0 0 30px;
+        padding: 0;
+        text-align: center;
+        font-size: 2.5rem;
+      }
+
+      .login-box .input-box {
+        position: relative;
+        margin-bottom: 30px;
+      }
+
+      .login-box .input-box input {
+        width: 100%;
+        padding: 10px 0;
+        font-size: 16px;
+        color: #fff;
+        border: none;
+        border-bottom: 2px solid #fff;
+        outline: none;
+        background: transparent;
+      }
+
+      .login-box .input-box label {
+        position: absolute;
+        top: 0;
+        left: 0;
+        padding: 10px 0;
+        font-size: 16px;
+        color: #fff;
+        pointer-events: none;
+        transition: 0.5s;
+      }
+
+      .login-box .input-box input:focus ~ label,
+      .login-box .input-box input:valid ~ label {
+        top: -20px;
+        left: 0;
+        color: #9ae975;
+        font-size: 12px;
+      }
+
+      .error-message {
+        color: red;
+        text-align: center;
+        margin-bottom: 20px;
+      }
+
+      .forgot-password {
+        text-align: right;
+        margin-bottom: 20px;
+      }
+
+      .forgot-password a {
+        color: #9ae975;
+        text-decoration: none;
+        font-size: 14px;
+      }
+
+      .forgot-password a:hover {
+        text-decoration: underline;
+      }
+
+      .login-btn {
+        background-color: #000;
+        color: #fff;
+        border-radius: 10px;
+        padding: 15px 30px;
+        width: 100%;
+        border: none;
+        font-size: 18px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+
+      .login-btn:hover {
+        background-color: #9ae975;
+        color: #000;
+      }
+
+      .register-link {
+        margin-top: 20px;
+        text-align: center;
+        font-size: 14px;
+      }
+
+      .register-link a {
+        color: #9ae975;
+        text-decoration: none;
+      }
+
+      .register-link a:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 768px) {
+        nav {
+          padding: 20px;
+        }
+
+        .login-box {
+          padding: 20px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="main">
+      <section class="section1">
+        <nav>
+          <h1>
+            <i class="ri-gemini-fill"></i>
+            <%= brand || "TechnovatE" %>
+          </h1>
+          <div class="part2">
+            <h4><a href="/about">About us</a></h4>
+            <h4><a href="/main">Services</a></h4>
+            <h4><a href="/weather">Weather</a></h4>
+            <button><a href="/">Home</a></button>
+          </div>
+        </nav>
+        <div class="login-container">
+          <div class="login-box">
+            <h2><%= heading || "Login" %></h2>
+            <% if (typeof error !=='undefined' && error) { %>
+            <p class="error-message"><%= error %></p>
+            <% } %>
+            <form action="/login" method="POST">
+              <input
+                type="hidden"
+                name="service"
+                value="<%= typeof service !== 'undefined' ? service : 'crop' %>"
+              />
+              <div class="input-box">
+                <input type="text" name="username" required />
+                <label>Username or Email</label>
+              </div>
+              <div class="input-box">
+                <input type="password" name="password" required />
+                <label>Password</label>
+              </div>
+              <div class="forgot-password">
+                <a href="#">Forgot Password?</a>
+              </div>
+              <button type="submit" class="login-btn">Login</button>
+              <div class="register-link">
+                <p>Don't have an account? <a href="/signup">Register</a></p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+    <script
+      src="/javascript/login.js"
+      onerror="console.error('Failed to load login.js')"
+    ></script>
+  </body>
+</html>

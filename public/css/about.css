@@ -1,0 +1,100 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+body {
+    background: black;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 70px;
+    color: white;
+}
+
+nav h1 {
+    font-size: 50px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+nav i {
+    font-size: 55px;
+    rotate: 45deg;
+}
+
+nav h4 a {
+    color: white;
+    font-size: 25px;
+    text-decoration: none;
+}
+
+/* 👇 This is the centered white box */
+.center {
+    background-color: white;
+    color: black;
+    margin: auto;
+    width: 70vw;
+    padding: 50px 20px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+/* Inner sections inside white box */
+.about1 {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.heading h2 {
+    font-size: 50px;
+    color: black;
+}
+
+.container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.card {
+    display: flex;
+    gap: 50px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.img {
+    position: relative;
+    overflow: hidden;
+    width: 200px;
+    text-align: center;
+    cursor: pointer;
+}
+
+.img img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+.info {
+    margin-top: 10px;
+}
+
+.info h2 {
+    color: red;
+}
+
+.info p {
+    color: red;
+}

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>GSAP</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+
+<body>
+    <div class="cursor"></div>
+    <div class="main">
+        <section class="section1">
+            <nav>
+                <h1><i class="ri-gemini-fill"></i> TechnovatE</h1>
+                <div class="part2">
+                    <h4><a href="/about">About us</a></h4>
+                    <h4>Services</h4>
+                    <h4>Weather</h4>
+                    <h4><a href="/signup">Signup</a></h4>
+                    <button><a href="/">Home</a></button>
+                </div>
+            </nav>
+            <div class="center">
+                <div class="center-part1">
+                    <h1>
+                        AI-Driven Insights to Safeguard Your Harvest
+                    </h1>
+                    <p>Our AI-powered platform predicts potential crop loss by analyzing weather patterns, soil
+                        conditions, and crop health in real time. Farmers receive early warnings and actionable insights
+                        to take preventive measures, reduce risks, and protect their harvest—ensuring smarter decisions,
+                        better yields, and a more secure farming future.
+                    </p>
+                </div>
+                <div class="center-part2">
+                    <img src="/images/farmer.png">
+                </div>
+            </div>
+        </section>
+
+        <section class="section2">
+            <div class="services">
+                <h1>Services</h1>
+                <p>We offer a range of smart farming services designed to protect your crops and boost productivity.
+                    From AI-powered crop loss prediction to real-time weather tracking, soil and crop health analysis,
+                    and instant alerts—our platform ensures you stay informed and prepared at every step of your farming
+                    journey.</p>
+            </div>
+
+            <div class="container">
+                <div class="elem line1 left">
+                    <div class="elem-part1">
+                        <h2>Crop Loss Prediction</h2>
+                        <h4><i class="ri-arrow-right-up-fill"></i>Learn More</h4>
+                    </div>
+                    <div class="elem-part2">
+                        <a href="/login?service=crop"><img
+                                src="https://image.freepik.com/free-photo/farmers-are-planting-rice-farm-farmers-bend-grow-rice-agriculture-asia-cultivation-using-people_41722-1571.jpg"></a>
+                    </div>
+                </div>
+
+                <div class="elem black line1 right">
+                    <div class="elem-part1">
+                        <h2 class="white">Check The Weather</h2>
+                        <h4><i class="ri-arrow-right-up-fill"></i>Learn More</h4>
+                    </div>
+                    <div class="elem-part2">
+                        <a href="/login?service=weather"><img
+                                src="https://www.seagrant.wisc.edu/wp-content/uploads/2024/03/check_weather.png"></a>
+                    </div>
+                </div>
+
+                <div class="elem black line2 left">
+                    <div class="elem-part1">
+                        <h2 class="white">Services</h2>
+                        <h4><i class="ri-arrow-right-up-fill"></i>Learn More</h4>
+                    </div>
+                    <div class="elem-part2">
+                        <a href="#"><img
+                                src="https://tse1.mm.bing.net/th/id/OIP.m5Q081ocKzBPV_mlW3ez-gHaHS?pid=Api&P=0&h=180"></a>
+                    </div>
+                </div>
+
+                <div class="elem line2 right">
+                    <div class="elem-part1">
+                        <h2>About Us</h2>
+                        <h4><i class="ri-arrow-right-up-fill"></i>Learn More</h4>
+                    </div>
+                    <div class="elem-part2">
+                        <a href="/about"><img
+                                src="https://media.istockphoto.com/id/1402604850/photo/the-word-about-us-on-wooden-cubes-business-communication-and-information.webp?b=1&s=170667a&w=0&k=20&c=M1zgL2pGwZ_g3cwmOvdMtzz92PlTLdihv6_wgaW1QZc="></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section3">
+            <div class="page1"></div>
+            <div class="page2">
+                <div class="move">
+                    <% for(let i=0; i < 5; i++) { %>
+                        <div class="marquee">
+                            <h1>TechnovatE</h1>
+                            <img src="https://www.brandium.nl/wp-content/uploads/2023/07/arrow-br.svg">
+                        </div>
+                        <% } %>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-container">
+                <div class="social-icons">
+                    <a href="#"><i class="ri-facebook-fill"></i></a>
+                    <a href="#"><i class="ri-instagram-line"></i></a>
+                    <a href="#"><i class="ri-twitter-fill"></i></a>
+                    <a href="#"><i class="ri-google-fill"></i></a>
+                    <a href="#"><i class="ri-youtube-fill"></i></a>
+                </div>
+                <div class="footer-nav">
+                    <a href="#">Home</a>
+                    <a href="#">News</a>
+                    <a href="#">About</a>
+                    <a href="#">Contact Us</a>
+                    <a href="#">Our Team</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Copyright ©2025; Designed by <span>TechnovatE</span></p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
+        integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"
+        integrity="sha512-P2IDYZfqSwjcSjX0BKeNhwRUH8zRPGlgcWl5n6gBLzdi4Y5/0O4zaXrtO4K9TZK6Hn1BenYpKowuCavNandERg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <script src="/javascript/main.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            document.querySelectorAll(".elem").forEach(function (card) {
+                const heading = card.querySelector(".elem-part1 h2");
+                const learnMore = card.querySelector(".elem-part1 h4");
+
+                if (!heading || !learnMore) return;
+
+                const text = heading.textContent.toLowerCase().trim();
+
+                if (
+                    text.includes("check the weather") ||
+                    text.includes("services")
+                ) {
+                    heading.style.backgroundColor = "white";
+                    heading.style.color = "black";
+
+                    learnMore.style.backgroundColor = "black";
+                    learnMore.style.color = "white";
+
+                    const icon = learnMore.querySelector("i");
+                    if (icon) {
+                        icon.style.backgroundColor = "black";
+                        icon.style.color = "white";
+                    }
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>

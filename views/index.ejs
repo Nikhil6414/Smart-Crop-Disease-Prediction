@@ -1,47 +1,526 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
+  <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>GSAP</title>
-    <link rel="stylesheet" href="/css/style.css" />
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
-</head>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
 
-<body>
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: black;
+        overflow-x: hidden;
+        color: white;
+        line-height: 1.6;
+      }
+
+      .cursor {
+        height: 30px;
+        width: 30px;
+        background-color: rgba(57, 255, 24, 0.4);
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.2s ease;
+      }
+
+      .cursor-follower {
+        height: 10px;
+        width: 10px;
+        background-color: #39ff18;
+        border-radius: 50%;
+        position: fixed;
+        pointer-events: none;
+        z-index: 9998;
+        transition: transform 0.4s ease;
+      }
+
+      .main {
+        width: 100%;
+      }
+
+      .section1 {
+        min-height: 100vh;
+        width: 100%;
+        position: relative;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 70px;
+        position: relative;
+        z-index: 10;
+      }
+
+      nav h1 {
+        font-size: 2.2rem;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-weight: 600;
+      }
+
+      nav i {
+        font-size: 2.5rem;
+        rotate: 45deg;
+        color: #39ff18;
+      }
+
+      nav h4 a {
+        color: white;
+        font-size: 1.2rem;
+        text-decoration: none;
+        transition: color 0.3s ease;
+        font-weight: 500;
+      }
+
+      nav h4 a:hover {
+        color: #39ff18;
+      }
+
+      .center {
+        display: flex;
+        padding: 80px 100px;
+        min-height: calc(100vh - 100px);
+        width: 100%;
+        align-items: center;
+      }
+
+      .center-part1 {
+        width: 50%;
+        position: relative;
+      }
+
+      .center-part1 img {
+        width: 100%;
+        height: auto;
+        max-height: 600px;
+        object-fit: cover;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        position: relative;
+        z-index: 2;
+      }
+
+      .center-part2 {
+        width: 50%;
+        padding-left: 60px;
+      }
+
+      .center-part2 h1 {
+        font-size: 3.5rem;
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 20px;
+      }
+
+      .center-part2 p {
+        font-size: 1.2rem;
+        opacity: 0.9;
+        margin-bottom: 30px;
+      }
+
+      .cta-button {
+        display: inline-block;
+        padding: 15px 40px;
+        background-color: #39ff18;
+        color: black;
+        text-decoration: none;
+        font-weight: 600;
+        border-radius: 30px;
+        transition: all 0.3s ease;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(57, 255, 24, 0.3);
+      }
+
+      .section2 {
+        min-height: 100vh;
+        width: 100%;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .bg-full {
+        position: absolute;
+        inset: 0;
+        background-image: url("https://img.freepik.com/premium-photo/indian-farmer-field-garden-cultivating-vegetables-cartoon-illustration-school-story-bo_981829-12281.jpg?w=2000");
+        background-size: cover;
+        background-position: center;
+        opacity: 0;
+        z-index: 0;
+        transition: opacity 1s ease-in-out;
+      }
+
+      .overlay {
+        position: relative;
+        z-index: 1;
+        height: 100%;
+        width: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        padding: 0 20px;
+        text-align: center;
+      }
+
+      .reveal-heading {
+        font-size: 4rem;
+        font-weight: 700;
+        margin-bottom: 30px;
+        opacity: 0;
+        transform: translateY(40px);
+      }
+
+      .section2 p {
+        font-size: 1.3rem;
+        max-width: 800px;
+        opacity: 0;
+        transform: translateY(40px);
+        margin-bottom: 40px;
+      }
+
+      footer {
+        background-color: #0a0a0a;
+        padding: 60px 100px 30px;
+        width: 100%;
+      }
+
+      .footer-content {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 50px;
+      }
+
+      .footer-column {
+        width: 30%;
+      }
+
+      .footer-column h3 {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+        color: #39ff18;
+      }
+
+      .footer-column p {
+        font-size: 1rem;
+        opacity: 0.8;
+        margin-bottom: 15px;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .social-links a {
+        color: white;
+        font-size: 1.5rem;
+        transition: color 0.3s ease;
+      }
+
+      .social-links a:hover {
+        color: #39ff18;
+      }
+
+      .copyright {
+        text-align: center;
+        padding-top: 30px;
+        border-top: 1px solid #333;
+        font-size: 0.9rem;
+        opacity: 0.7;
+      }
+
+      @media (max-width: 1024px) {
+        nav {
+          padding: 20px 40px;
+        }
+
+        .center {
+          padding: 60px 40px;
+          flex-direction: column;
+        }
+
+        .center-part1,
+        .center-part2 {
+          width: 100%;
+        }
+
+        .center-part2 {
+          padding-left: 0;
+          margin-top: 40px;
+        }
+
+        .center-part2 h1 {
+          font-size: 2.8rem;
+        }
+
+        .reveal-heading {
+          font-size: 3rem;
+        }
+
+        footer {
+          padding: 40px;
+        }
+
+        .footer-content {
+          flex-direction: column;
+        }
+
+        .footer-column {
+          width: 100%;
+          margin-bottom: 30px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        nav h1 {
+          font-size: 1.8rem;
+        }
+
+        .center-part2 h1 {
+          font-size: 2.2rem;
+        }
+
+        .reveal-heading {
+          font-size: 2.5rem;
+        }
+
+        footer {
+          padding: 30px 20px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
     <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
     <div class="main">
+      <section class="section1">
+        <nav>
+          <h1><i class="ri-gemini-fill"></i> BitsBusteR</h1>
+          <div class="container">
+            <h4><a href="/main">Explore</a></h4>
+          </div>
+        </nav>
+        <div class="center">
+          <div class="center-part1">
+            <img
+              id="hero-image"
+              src="https://t4.ftcdn.net/jpg/02/99/14/71/360_F_299147134_m5TaoaJ0iwfT0sDDAuvHfGUqdCQ8m5yO.jpg"
+              alt="AI Agriculture Technology"
+            />
+          </div>
+          <div class="center-part2">
+            <h1>AI Based Model to Predict Your Crop Loss</h1>
+            <p>
+              Our advanced AI technology helps farmers predict and prevent crop
+              losses, increasing yield and profitability through data-driven
+              insights.
+            </p>
+            <a href="#" class="cta-button">Get Started</a>
+          </div>
+        </div>
+      </section>
 
-        <section class="section1">
-            <nav>
-                <h1><i class="ri-gemini-fill"></i> TechnovatE</h1>
-                <div class="container">
-                    <h4><a href="/main">Explore</a></h4>
-                </div>
-            </nav>
-            <div class="center">
-                <div class="center-part1">
-                    <img id="hero-image"
-                        src="https://t4.ftcdn.net/jpg/02/99/14/71/360_F_299147134_m5TaoaJ0iwfT0sDDAuvHfGUqdCQ8m5yO.jpg" />
-                </div>
-                <div class="center-part2">
-                    <h1>Ai Based Model to Predict Your Crop Loss.</h1>
-                </div>
-            </div>
-        </section>
-
-        <section class="section2">
-            <div class="bg-full"></div>
-            <div class="overlay">
-                <h2 class="reveal-heading">Empowering Farmers with AI</h2>
-            </div>
-        </section>
-
+      <section class="section2">
+        <div class="bg-full"></div>
+        <div class="overlay">
+          <h2 class="reveal-heading">Empowering Farmers with AI</h2>
+          <p>
+            Our cutting-edge algorithms analyze weather patterns, soil
+            conditions, and historical data to provide accurate predictions and
+            actionable recommendations for your farming operations.
+          </p>
+        </div>
+      </section>
     </div>
+
+    <footer>
+      <div class="footer-content">
+        <div class="footer-column">
+          <h3>BitsBusteR</h3>
+          <p>
+            Revolutionizing agriculture through artificial intelligence and data
+            science.
+          </p>
+          <div class="social-links">
+            <a href="#"><i class="ri-facebook-fill"></i></a>
+            <a href="#"><i class="ri-twitter-fill"></i></a>
+            <a href="#"><i class="ri-instagram-fill"></i></a>
+            <a href="#"><i class="ri-linkedin-fill"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <p>
+            <a href="#" style="color: white; text-decoration: none">Home</a>
+          </p>
+          <p>
+            <a href="#" style="color: white; text-decoration: none">About Us</a>
+          </p>
+          <p>
+            <a href="#" style="color: white; text-decoration: none">Services</a>
+          </p>
+          <p>
+            <a href="#" style="color: white; text-decoration: none">Contact</a>
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h3>Contact Us</h3>
+          <p><i class="ri-map-pin-fill"></i> 123 FarmTech Avenue, AgriCity</p>
+          <p><i class="ri-phone-fill"></i> +1 (555) 123-4567</p>
+          <p><i class="ri-mail-fill"></i> info@bitsbuster.com</p>
+        </div>
+      </div>
+
+      <div class="copyright">
+        <p>&copy; 2023 BitsBusteR. All rights reserved.</p>
+      </div>
+    </footer>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script src="/javascript/script.js"></script>
-</body>
+    <script>
+      // Initialize GSAP
+      gsap.registerPlugin(ScrollTrigger);
 
+      // Custom cursor
+      const cursor = document.querySelector(".cursor");
+      const cursorFollower = document.querySelector(".cursor-follower");
+
+      document.addEventListener("mousemove", (e) => {
+        gsap.to(cursor, {
+          x: e.clientX,
+          y: e.clientY,
+          duration: 0.5,
+        });
+
+        gsap.to(cursorFollower, {
+          x: e.clientX,
+          y: e.clientY,
+          duration: 0.9,
+        });
+      });
+
+      // Link hover effect
+      const links = document.querySelectorAll("a");
+      links.forEach((link) => {
+        link.addEventListener("mouseenter", () => {
+          cursor.style.transform = "scale(1.5)";
+          cursorFollower.style.transform = "scale(1.8)";
+        });
+
+        link.addEventListener("mouseleave", () => {
+          cursor.style.transform = "scale(1)";
+          cursorFollower.style.transform = "scale(1)";
+        });
+      });
+
+      // Section2 animation
+      gsap.to(".bg-full", {
+        opacity: 1,
+        scrollTrigger: {
+          trigger: ".section2",
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+
+      gsap.to(".reveal-heading", {
+        opacity: 1,
+        y: 0,
+        duration: 1,
+        scrollTrigger: {
+          trigger: ".reveal-heading",
+          start: "top 80%",
+          toggleActions: "play none none reverse",
+        },
+      });
+
+      gsap.to(".section2 p", {
+        opacity: 1,
+        y: 0,
+        duration: 1,
+        delay: 0.3,
+        scrollTrigger: {
+          trigger: ".section2 p",
+          start: "top 85%",
+          toggleActions: "play none none reverse",
+        },
+      });
+
+      // Additional animations for the hero section
+      gsap.from("nav", {
+        y: -50,
+        opacity: 0,
+        duration: 1,
+        ease: "power3.out",
+      });
+
+      gsap.from(".center-part1 img", {
+        x: -100,
+        opacity: 0,
+        duration: 1,
+        delay: 0.5,
+        ease: "power3.out",
+      });
+
+      gsap.from(".center-part2 h1", {
+        y: 50,
+        opacity: 0,
+        duration: 1,
+        delay: 0.8,
+        ease: "power3.out",
+      });
+
+      gsap.from(".center-part2 p", {
+        y: 50,
+        opacity: 0,
+        duration: 1,
+        delay: 1.1,
+        ease: "power3.out",
+      });
+
+      gsap.from(".cta-button", {
+        y: 30,
+        opacity: 0,
+        duration: 1,
+        delay: 1.4,
+        ease: "power3.out",
+      });
+    </script>
+  </body>
 </html>

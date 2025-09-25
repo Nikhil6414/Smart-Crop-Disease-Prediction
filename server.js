@@ -7,13 +7,14 @@ const bcrypt = require("bcrypt");
 const axios = require("axios");
 const multer = require("multer");
 const path = require("path");
+const { CohereClient } = require("cohere-ai");
 
 const port = process.env.PORT || 3000;
 const app = express();
 const User = require("./models/User");
 
 const CROP_CONFIDENCE_OK = 0.7;
-const DISEASE_UNSAFE = 0.7;
+const DISEASE_UNSAFE = 0.3;
 const IS_PLANT_MIN = 0.5;
 
 mongoose
@@ -28,6 +29,7 @@ app.use(
     secret: process.env.SESSION_SECRET || "defaultSecret",
     resave: false,
     saveUninitialized: false,
+    cookie: { secure: false, maxAge: 1000 * 60 * 60 * 24 }, // 24 hours
   })
 );
 const storage = multer.memoryStorage();
@@ -42,7 +44,7 @@ app.get("/login", (req, res) =>
   res.render("login", {
     title: "Login - TechnovatE",
     heading: "Login",
-    brand: "TechnovatE",
+    brand: "BitsBusteR",
   })
 );
 app.get("/about", (req, res) =>
@@ -52,6 +54,10 @@ app.get("/crop", (req, res) => res.render("crop"));
 app.get("/croppage", (req, res) => res.render("croppage"));
 app.get("/main", (req, res) => res.render("main"));
 app.get("/signup", (req, res) => res.render("signup"));
+app.get("/weather", (req, res) => res.render("weather"));
+app.get("/chat", (req, res) =>
+  res.render("chat", { analysis: req.session.cropAnalysis })
+);
 
 app.post("/signup", async (req, res) => {
   const { username, email, password } = req.body;
@@ -87,6 +93,54 @@ app.post("/login", async (req, res) => {
   }
 });
 
+const cohere = new CohereClient({
+  token: process.env.COHERE_API_KEY,
+});
+
+// Chat route with Cohere
+app.post("/chat", async (req, res) => {
+  const { message } = req.body;
+
+  try {
+    // Check if there's crop analysis in session
+    const hasAnalysis = req.session.cropAnalysis;
+
+    let preamble =
+      "You are a helpful farming assistant. Answer in simple Hindi and English mixed.";
+
+    // If there's analysis data, include it in the context
+    if (hasAnalysis) {
+      preamble += ` The user recently analyzed their ${req.session.cropAnalysis.cropName} crop and found: ${req.session.cropAnalysis.diseaseSummary}.`;
+    }
+
+    const response = await cohere.chat({
+      model: "command-r-plus",
+      message: message,
+      preamble: preamble,
+    });
+
+    res.json({ reply: response.text });
+  } catch (err) {
+    console.error("Cohere API Error:", err);
+    res.status(500).json({ error: "Failed to fetch response from Cohere" });
+  }
+});
+
+// Route to get crop analysis data
+app.get("/get-crop-analysis", (req, res) => {
+  if (req.session.cropAnalysis) {
+    res.json({
+      success: true,
+      analysis: req.session.cropAnalysis,
+    });
+  } else {
+    res.json({
+      success: false,
+      message: "No crop analysis data found",
+    });
+  }
+});
+
 app.post("/analyze", upload.single("cropImage"), async (req, res) => {
   try {
     if (!req.file) {
@@ -96,6 +150,7 @@ app.post("/analyze", upload.single("cropImage"), async (req, res) => {
         confidence: "Not available",
         riskLevel: "Not available",
         diseaseSummary: "No disease data",
+        diseases: [],
       });
     }
 
@@ -107,6 +162,7 @@ app.post("/analyze", upload.single("cropImage"), async (req, res) => {
         confidence: "Not available",
         riskLevel: "Not available",
         diseaseSummary: "No disease data",
+        diseases: [],
       });
     }
 
@@ -133,10 +189,9 @@ app.post("/analyze", upload.single("cropImage"), async (req, res) => {
     // Prepare defaults
     let cropName = "Unknown crop";
     let cropConfidence = null;
-    let isSafe = false; // default to NOT safe until proven safe
+    let isSafe = false;
     let riskLevel = "Unknown";
     let statusMessage = "Analysis complete";
-    let diseaseSummary = "No disease detected";
 
     // 1) If it's probably not a plant, mark unsafe
     if (isPlantProb !== null && isPlantProb < IS_PLANT_MIN) {
@@ -165,45 +220,50 @@ app.post("/analyze", upload.single("cropImage"), async (req, res) => {
             (cropConfidence || 0) * 100
           ).toFixed(2)}%)`;
         } else {
-          // 3) Confidence is OK; now check diseases
-          const highRiskDiseases = diseaseSuggestions
-            .filter(
-              (d) =>
-                typeof d.probability === "number" &&
-                d.probability >= DISEASE_UNSAFE
-            )
-            .map(
-              (d) =>
-                `${d.name || "Unknown disease"} (${(
-                  d.probability * 100
-                ).toFixed(1)}%)`
-            );
-
-          if (highRiskDiseases.length > 0) {
-            isSafe = false;
-            riskLevel = "High";
-            statusMessage = "Not safe for farming (disease detected)";
-            diseaseSummary = highRiskDiseases.join(", ");
-          } else {
-            isSafe = true;
-            riskLevel = "Low";
-            statusMessage = "Safe for farming";
-            // If there ARE diseases but < threshold, list top few for info
-            if (diseaseSuggestions.length > 0) {
-              const topFew = diseaseSuggestions
-                .slice(0, 3)
-                .map(
-                  (d) =>
-                    `${d.name || "Unknown disease"} (${(
-                      d.probability * 100
-                    ).toFixed(1)}%)`
-                );
-              diseaseSummary = topFew.join(", ");
-            }
-          }
+          // Confidence is OK
+          isSafe = true;
+          riskLevel = "Low";
+          statusMessage = "Safe for farming";
         }
       }
     }
+
+    // Process ALL disease information regardless of thresholds
+    let diseaseSummary = "No disease detected";
+    const diseases = [];
+
+    if (diseaseSuggestions.length > 0) {
+      // Sort diseases by probability (highest first)
+      diseaseSuggestions.sort((a, b) => b.probability - a.probability);
+
+      // Format disease information
+      diseaseSummary = diseaseSuggestions
+        .map(
+          (d) =>
+            `${d.name || "Unknown disease"} (${(d.probability * 100).toFixed(
+              1
+            )}%)`
+        )
+        .join(", ");
+
+      // Store all diseases for detailed display
+      diseaseSuggestions.forEach((disease) => {
+        diseases.push({
+          name: disease.name || "Unknown disease",
+          probability: disease.probability,
+          scientific_name: disease.scientific_name || "Not available",
+          details: disease.details || {},
+        });
+      });
+    }
+
+    // Store analysis in session for chatbot access
+    req.session.cropAnalysis = {
+      cropName,
+      diseaseSummary,
+      diseases: diseaseSuggestions,
+      analyzedAt: new Date(),
+    };
 
     res.render("result", {
       cropName,
@@ -214,6 +274,7 @@ app.post("/analyze", upload.single("cropImage"), async (req, res) => {
           : "Not available",
       riskLevel,
       diseaseSummary,
+      diseases,
     });
   } catch (err) {
     console.error(
@@ -226,6 +287,7 @@ app.post("/analyze", upload.single("cropImage"), async (req, res) => {
       confidence: "Not available",
       riskLevel: "Not available",
       diseaseSummary: "No disease data",
+      diseases: [],
     });
   }
 });

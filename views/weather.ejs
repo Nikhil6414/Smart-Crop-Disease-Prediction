@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Search</title>
+    <link href="/css/weather.css" rel="stylesheet" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <nav>
+      <h1><i class="ri-gemini-fill"></i>BitsBusteR</h1>
+      <div class="part2">
+        <h4><a href="/about">About us</a></h4>
+        <h4><a href="/main">Services</a></h4>
+        <h4><a href="/chat">Chatbot</a></h4>
+        <h4><a href="/signup">Signup</a></h4>
+        <button><a href="/">Home</a></button>
+      </div>
+    </nav>
+
+    <div class="search-container">
+      <h1>Weather Search</h1>
+      <input
+        type="text"
+        id="locationInput"
+        placeholder="Type location & press Enter..."
+      />
+      <div class="result" id="result"></div>
+    </div>
+
+    <script>
+      const input = document.getElementById("locationInput");
+      const resultDiv = document.getElementById("result");
+
+      input.addEventListener("keypress", async function (event) {
+        if (event.key === "Enter") {
+          const location = input.value.trim();
+          if (!location) return;
+
+          resultDiv.textContent = " Fetching crop prediction...";
+
+          try {
+            const geoRes = await fetch(
+              `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(
+                location
+              )}`
+            );
+            const geoData = await geoRes.json();
+
+            if (!geoData.results || geoData.results.length === 0) {
+              resultDiv.textContent = "Location not found.";
+              return;
+            }
+
+            const { latitude, longitude, name, country } = geoData.results[0];
+
+            const weatherRes = await fetch(
+              `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&hourly=temperature_2m,relative_humidity_2m,rain,precipitation_probability,soil_temperature_6cm`
+            );
+            const weatherData = await weatherRes.json();
+
+            const temp = weatherData.hourly.temperature_2m[0];
+            const rain = weatherData.hourly.rain[0];
+            const humidity = weatherData.hourly.relative_humidity_2m[0];
+            const rainProb = weatherData.hourly.precipitation_probability[0];
+            const soilTemp = weatherData.hourly.soil_temperature_6cm[0];
+
+            let risk = "Low risk - Good conditions";
+            if (rainProb > 70 || rain > 10) {
+              risk = "High risk - Heavy rain may damage crops";
+            } else if (humidity > 80) {
+              risk = "Medium risk - Fungal disease likely";
+            } else if (soilTemp < 10) {
+              risk = "Medium risk - Soil too cold for germination";
+            }
+
+            let advice = "Suitable for sowing.";
+            if (rainProb > 70) {
+              advice = "Avoid irrigation - rain expected.";
+            } else if (temp > 35) {
+              advice = "High temperature - use shade nets or extra irrigation.";
+            } else if (humidity > 80) {
+              advice = " Monitor for fungal diseases, consider fungicide.";
+            }
+
+            resultDiv.innerHTML = `
+          <b>${name}, ${country}</b><br><br>
+           Temperature: ${temp} °C <br>
+           Humidity: ${humidity}% <br>
+           Rain: ${rain} mm (Chance: ${rainProb}%) <br>
+           Soil Temp (6cm): ${soilTemp} °C <br><br>
+          <b>Crop Prediction:</b> <br>
+          Risk Level: ${risk} <br>
+          Advice: ${advice}
+        `;
+          } catch (err) {
+            resultDiv.textContent = "Error fetching weather data.";
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

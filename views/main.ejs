@@ -1,176 +1,768 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
+  <head>
     <meta charset="UTF-8" />
-    <title>GSAP</title>
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet" />
-    <link rel="stylesheet" href="/css/main.css">
-</head>
+    <title>TechnovatE - AI Farming Solutions</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary: #2e8b57;
+        --primary-light: #e8f5e9;
+        --secondary: #4682b4;
+        --accent: #32cd32;
+        --dark: #2c3e50;
+        --light: #f8f9fa;
+        --gray: #6c757d;
+      }
 
-<body>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        width: 100%;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #f5f7f9 0%, #e8f6ef 100%);
+        color: var(--dark);
+        overflow-x: hidden;
+      }
+
+      .cursor {
+        position: fixed;
+        width: 25px;
+        height: 25px;
+        border: 2px solid var(--primary);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        z-index: 9999;
+        transition: all 0.1s ease;
+        mix-blend-mode: difference;
+      }
+
+      .main {
+        width: 100%;
+      }
+
+      /* Navigation */
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 25px 60px;
+        background: rgba(255, 255, 255, 0.95);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 100;
+      }
+
+      nav h1 {
+        font-size: 42px;
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-weight: 700;
+      }
+
+      nav h1 i {
+        font-size: 48px;
+        rotate: 45deg;
+      }
+
+      .part2 {
+        display: flex;
+        align-items: center;
+        gap: 35px;
+      }
+
+      nav h4 a {
+        text-decoration: none;
+        color: var(--dark);
+        font-size: 22px;
+        font-weight: 600;
+        transition: color 0.3s;
+        padding: 10px 20px;
+        border-radius: 8px;
+      }
+
+      nav h4 a:hover {
+        color: var(--primary);
+        background: var(--primary-light);
+      }
+
+      nav button {
+        padding: 15px 25px;
+        font-size: 20px;
+        border-radius: 10px;
+        font-weight: 600;
+        border: none;
+        background: var(--primary);
+        color: white;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 4px 12px rgba(46, 139, 87, 0.3);
+      }
+
+      nav button:hover {
+        background: #256e47;
+        transform: translateY(-2px);
+      }
+
+      nav button a {
+        text-decoration: none;
+        color: white;
+      }
+
+      /* Section 1 */
+      .section1 {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        padding-top: 120px;
+      }
+
+      .center {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 60px;
+        gap: 50px;
+        flex: 1;
+      }
+
+      .center-part1 {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .center-part1 h1 {
+        font-size: 65px;
+        font-weight: 800;
+        color: var(--dark);
+        line-height: 1.2;
+        margin-bottom: 30px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .center-part1 p {
+        font-size: 24px;
+        color: var(--gray);
+        line-height: 1.6;
+        margin-bottom: 40px;
+        width: 90%;
+      }
+
+      .center-part2 {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .center-part2 img {
+        width: 100%;
+        max-width: 600px;
+        height: auto;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Section 2 */
+      .section2 {
+        padding: 100px 60px;
+        background: rgba(255, 255, 255, 0.8);
+      }
+
+      .services {
+        text-align: center;
+        margin-bottom: 60px;
+      }
+
+      .services h1 {
+        font-size: 48px;
+        color: var(--primary);
+        margin-bottom: 25px;
+        font-weight: 700;
+      }
+
+      .services p {
+        font-size: 22px;
+        color: var(--gray);
+        line-height: 1.6;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+        margin-top: 50px;
+      }
+
+      .elem {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        min-height: 250px;
+      }
+
+      .elem:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      .elem.black {
+        background: linear-gradient(135deg, var(--dark), #1a2530);
+        color: white;
+      }
+
+      .elem-part1 {
+        flex: 1;
+      }
+
+      .elem-part1 h2 {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 15px;
+        background: var(--primary-light);
+        padding: 10px 15px;
+        border-radius: 8px;
+        display: inline-block;
+      }
+
+      .elem.black .elem-part1 h2 {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+      }
+
+      .elem-part1 h4 {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 20px;
+        color: var(--primary);
+        cursor: pointer;
+        transition: color 0.3s;
+      }
+
+      .elem.black .elem-part1 h4 {
+        color: var(--primary-light);
+      }
+
+      .elem-part1 h4:hover {
+        color: var(--secondary);
+      }
+
+      .elem-part2 {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+      }
+
+      .elem-part2 img {
+        width: 100%;
+        max-width: 200px;
+        height: auto;
+        border-radius: 12px;
+        transition: transform 0.3s ease;
+      }
+
+      .elem-part2 img:hover {
+        transform: scale(1.05);
+      }
+
+      /* Section 3 - Marquee */
+      .section3 {
+        padding: 80px 0;
+        background: var(--primary-light);
+        overflow: hidden;
+      }
+
+      .page2 {
+        background: var(--primary);
+        padding: 25px 0;
+      }
+
+      .move {
+        display: flex;
+        animation: marquee 20s linear infinite;
+      }
+
+      .marquee {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        padding: 0 30px;
+      }
+
+      .marquee h1 {
+        font-size: 42px;
+        color: white;
+        font-weight: 700;
+      }
+
+      .marquee img {
+        height: 40px;
+        width: 40px;
+      }
+
+      @keyframes marquee {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-100%);
+        }
+      }
+
+      /* Footer */
+      footer {
+        background: var(--dark);
+        color: white;
+        padding: 60px 0 20px;
+      }
+
+      .footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+      }
+
+      .social-icons {
+        display: flex;
+        gap: 25px;
+      }
+
+      .social-icons a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 50px;
+        height: 50px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        color: white;
+        font-size: 24px;
+        transition: all 0.3s ease;
+      }
+
+      .social-icons a:hover {
+        background: var(--primary);
+        transform: translateY(-5px);
+      }
+
+      .footer-nav {
+        display: flex;
+        gap: 40px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .footer-nav a {
+        color: white;
+        text-decoration: none;
+        font-size: 18px;
+        transition: color 0.3s;
+      }
+
+      .footer-nav a:hover {
+        color: var(--accent);
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        margin-top: 40px;
+        width: 100%;
+      }
+
+      .footer-bottom p {
+        font-size: 16px;
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .footer-bottom span {
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 1024px) {
+        .center {
+          flex-direction: column;
+          text-align: center;
+          gap: 40px;
+        }
+
+        .center-part1 h1 {
+          font-size: 48px;
+        }
+
+        .container {
+          grid-template-columns: 1fr;
+        }
+
+        .elem {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+
+      @media (max-width: 768px) {
+        nav {
+          padding: 20px;
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        nav h1 {
+          font-size: 32px;
+        }
+
+        .part2 {
+          gap: 15px;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        .center {
+          padding: 0 20px;
+        }
+
+        .center-part1 h1 {
+          font-size: 36px;
+        }
+
+        .center-part1 p {
+          font-size: 18px;
+        }
+
+        .section2 {
+          padding: 60px 20px;
+        }
+
+        .services h1 {
+          font-size: 36px;
+        }
+
+        .services p {
+          font-size: 18px;
+        }
+
+        .footer-nav {
+          flex-direction: column;
+          gap: 20px;
+          text-align: center;
+        }
+
+        .marquee h1 {
+          font-size: 28px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
     <div class="cursor"></div>
     <div class="main">
-        <section class="section1">
-            <nav>
-                <h1><i class="ri-gemini-fill"></i> TechnovatE</h1>
-                <div class="part2">
-                    <h4><a href="/about">About us</a></h4>
-                    <h4>Services</h4>
-                    <h4>Weather</h4>
-                    <h4><a href="/signup">Signup</a></h4>
-                    <button><a href="/">Home</a></button>
-                </div>
-            </nav>
-            <div class="center">
-                <div class="center-part1">
-                    <h1>
-                        AI-Driven Insights to Safeguard Your Harvest
-                    </h1>
-                    <p>Our AI-powered platform predicts potential crop loss by analyzing weather patterns, soil
-                        conditions, and crop health in real time. Farmers receive early warnings and actionable insights
-                        to take preventive measures, reduce risks, and protect their harvest—ensuring smarter decisions,
-                        better yields, and a more secure farming future.
-                    </p>
-                </div>
-                <div class="center-part2">
-                    <img src="/images/farmer.png">
-                </div>
+      <section class="section1">
+        <nav>
+          <h1><i class="ri-gemini-fill"></i> BitsBusteR</h1>
+          <div class="part2">
+            <h4><a href="/about">About us</a></h4>
+            <h4><a href="/crop">Services</a></h4>
+            <h4><a href="/chat">ChatBot</a></h4>
+            <h4><a href="/signup">Signup</a></h4>
+            <button><a href="/">Home</a></button>
+          </div>
+        </nav>
+        <div class="center">
+          <div class="center-part1">
+            <h1>AI-Driven Insights to Safeguard Your Harvest</h1>
+            <p>
+              Our AI-powered platform predicts potential crop loss by analyzing
+              weather patterns, soil conditions, and crop health in real time.
+              Farmers receive early warnings and actionable insights to take
+              preventive measures, reduce risks, and protect their
+              harvest—ensuring smarter decisions, better yields, and a more
+              secure farming future.
+            </p>
+            <div style="margin-top: 40px">
+              <a
+                href="/croppage"
+                style="
+                  background: linear-gradient(
+                    135deg,
+                    var(--primary),
+                    var(--accent)
+                  );
+                  color: white;
+                  padding: 18px 35px;
+                  text-decoration: none;
+                  border-radius: 10px;
+                  font-size: 18px;
+                  font-weight: 600;
+                  display: inline-block;
+                  transition: all 0.3s;
+                "
+              >
+                <i class="fas fa-seedling"></i> Get Started Today
+              </a>
             </div>
-        </section>
+          </div>
+          <div class="center-part2">
+            <img src="/images/farmer.png" alt="AI Farming Technology" />
+          </div>
+        </div>
+      </section>
 
-        <section class="section2">
-            <div class="services">
-                <h1>Services</h1>
-                <p>We offer a range of smart farming services designed to protect your crops and boost productivity.
-                    From AI-powered crop loss prediction to real-time weather tracking, soil and crop health analysis,
-                    and instant alerts—our platform ensures you stay informed and prepared at every step of your farming
-                    journey.</p>
+      <section class="section2">
+        <div class="services">
+          <h1>Our Services</h1>
+          <p>
+            We offer a range of smart farming services designed to protect your
+            crops and boost productivity. From AI-powered crop loss prediction
+            to real-time weather tracking, soil and crop health analysis, and
+            instant alerts—our platform ensures you stay informed and prepared
+            at every step of your farming journey.
+          </p>
+        </div>
+
+        <div class="container">
+          <div class="elem">
+            <div class="elem-part1">
+              <h2>Crop Loss Prediction</h2>
+              <h4>
+                <a
+                  href="/login?service=crop"
+                  style="text-decoration: none; color: inherit"
+                  ><i class="ri-arrow-right-up-fill"></i>Learn More</a
+                >
+              </h4>
             </div>
-
-            <div class="container">
-                <div class="elem line1 left">
-                    <div class="elem-part1">
-                        <h2>Crop Loss Prediction</h2>
-                        <h4><i class="ri-arrow-right-up-fill"></i>Learn More</h4>
-                    </div>
-                    <div class="elem-part2">
-                        <a href="/login?service=crop"><img
-                                src="https://image.freepik.com/free-photo/farmers-are-planting-rice-farm-farmers-bend-grow-rice-agriculture-asia-cultivation-using-people_41722-1571.jpg"></a>
-                    </div>
-                </div>
-
-                <div class="elem black line1 right">
-                    <div class="elem-part1">
-                        <h2 class="white">Check The Weather</h2>
-                        <h4><i class="ri-arrow-right-up-fill"></i>Learn More</h4>
-                    </div>
-                    <div class="elem-part2">
-                        <a href="/login?service=weather"><img
-                                src="https://www.seagrant.wisc.edu/wp-content/uploads/2024/03/check_weather.png"></a>
-                    </div>
-                </div>
-
-                <div class="elem black line2 left">
-                    <div class="elem-part1">
-                        <h2 class="white">Services</h2>
-                        <h4><i class="ri-arrow-right-up-fill"></i>Learn More</h4>
-                    </div>
-                    <div class="elem-part2">
-                        <a href="#"><img
-                                src="https://tse1.mm.bing.net/th/id/OIP.m5Q081ocKzBPV_mlW3ez-gHaHS?pid=Api&P=0&h=180"></a>
-                    </div>
-                </div>
-
-                <div class="elem line2 right">
-                    <div class="elem-part1">
-                        <h2>About Us</h2>
-                        <h4><i class="ri-arrow-right-up-fill"></i>Learn More</h4>
-                    </div>
-                    <div class="elem-part2">
-                        <a href="/about"><img
-                                src="https://media.istockphoto.com/id/1402604850/photo/the-word-about-us-on-wooden-cubes-business-communication-and-information.webp?b=1&s=170667a&w=0&k=20&c=M1zgL2pGwZ_g3cwmOvdMtzz92PlTLdihv6_wgaW1QZc="></a>
-                    </div>
-                </div>
+            <div class="elem-part2">
+              <a href="/login?service=crop">
+                <img
+                  src="https://image.freepik.com/free-photo/farmers-are-planting-rice-farm-farmers-bend-grow-rice-agriculture-asia-cultivation-using-people_41722-1571.jpg"
+                  alt="Crop Prediction"
+                />
+              </a>
             </div>
-        </section>
+          </div>
 
-        <section class="section3">
-            <div class="page1"></div>
-            <div class="page2">
-                <div class="move">
-                    <% for(let i=0; i < 5; i++) { %>
-                        <div class="marquee">
-                            <h1>TechnovatE</h1>
-                            <img src="https://www.brandium.nl/wp-content/uploads/2023/07/arrow-br.svg">
-                        </div>
-                        <% } %>
-                </div>
+          <div class="elem black">
+            <div class="elem-part1">
+              <h2>Check The Weather</h2>
+              <h4>
+                <a
+                  href="/login?service=weather"
+                  style="text-decoration: none; color: inherit"
+                  ><i class="ri-arrow-right-up-fill"></i>Learn More</a
+                >
+              </h4>
             </div>
-        </section>
+            <div class="elem-part2">
+              <a href="/login?service=weather">
+                <img
+                  src="https://www.seagrant.wisc.edu/wp-content/uploads/2024/03/check_weather.png"
+                  alt="Weather Check"
+                />
+              </a>
+            </div>
+          </div>
 
-        <footer>
-            <div class="footer-container">
-                <div class="social-icons">
-                    <a href="#"><i class="ri-facebook-fill"></i></a>
-                    <a href="#"><i class="ri-instagram-line"></i></a>
-                    <a href="#"><i class="ri-twitter-fill"></i></a>
-                    <a href="#"><i class="ri-google-fill"></i></a>
-                    <a href="#"><i class="ri-youtube-fill"></i></a>
-                </div>
-                <div class="footer-nav">
-                    <a href="#">Home</a>
-                    <a href="#">News</a>
-                    <a href="#">About</a>
-                    <a href="#">Contact Us</a>
-                    <a href="#">Our Team</a>
-                </div>
+          <div class="elem black">
+            <div class="elem-part1">
+              <h2>Crop Health Analysis</h2>
+              <h4>
+                <a
+                  href="/croppage"
+                  style="text-decoration: none; color: inherit"
+                  ><i class="ri-arrow-right-up-fill"></i>Learn More</a
+                >
+              </h4>
             </div>
-            <div class="footer-bottom">
-                <p>Copyright ©2025; Designed by <span>TechnovatE</span></p>
+            <div class="elem-part2">
+              <a href="/croppage">
+                <img
+                  src="https://tse1.mm.bing.net/th/id/OIP.m5Q081ocKzBPV_mlW3ez-gHaHS?pid=Api&P=0&h=180"
+                  alt="Crop Analysis"
+                />
+              </a>
             </div>
-        </footer>
+          </div>
+
+          <div class="elem">
+            <div class="elem-part1">
+              <h2>About Us</h2>
+              <h4>
+                <a href="/about" style="text-decoration: none; color: inherit"
+                  ><i class="ri-arrow-right-up-fill"></i>Learn More</a
+                >
+              </h4>
+            </div>
+            <div class="elem-part2">
+              <a href="/about">
+                <img
+                  src="https://media.istockphoto.com/id/1402604850/photo/the-word-about-us-on-wooden-cubes-business-communication-and-information.webp?b=1&s=170667a&w=0&k=20&c=M1zgL2pGwZ_g3cwmOvdMtzz92PlTLdihv6_wgaW1QZc="
+                  alt="About Us"
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section3">
+        <div class="page2">
+          <div class="move">
+            <% for(let i=0; i < 5; i++) { %>
+            <div class="marquee">
+              <h1>BitsBusteR</h1>
+              <img
+                src="https://www.brandium.nl/wp-content/uploads/2023/07/arrow-br.svg"
+                alt="Arrow"
+              />
+            </div>
+            <% } %>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="footer-container">
+          <div class="social-icons">
+            <a href="#"><i class="ri-facebook-fill"></i></a>
+            <a href="#"><i class="ri-instagram-line"></i></a>
+            <a href="#"><i class="ri-twitter-fill"></i></a>
+            <a href="#"><i class="ri-google-fill"></i></a>
+            <a href="#"><i class="ri-youtube-fill"></i></a>
+          </div>
+          <div class="footer-nav">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/crop">Services</a>
+            <a href="/chat">ChatBot</a>
+            <a href="/signup">Sign Up</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>Copyright ©2025; Designed by <span>BitsBusteR</span></p>
+        </div>
+      </footer>
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"
-        integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA=="
-        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"
-        integrity="sha512-P2IDYZfqSwjcSjX0BKeNhwRUH8zRPGlgcWl5n6gBLzdi4Y5/0O4zaXrtO4K9TZK6Hn1BenYpKowuCavNandERg=="
-        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-
-    <script src="/javascript/main.js"></script>
-
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            document.querySelectorAll(".elem").forEach(function (card) {
-                const heading = card.querySelector(".elem-part1 h2");
-                const learnMore = card.querySelector(".elem-part1 h4");
-
-                if (!heading || !learnMore) return;
-
-                const text = heading.textContent.toLowerCase().trim();
-
-                if (
-                    text.includes("check the weather") ||
-                    text.includes("services")
-                ) {
-                    heading.style.backgroundColor = "white";
-                    heading.style.color = "black";
-
-                    learnMore.style.backgroundColor = "black";
-                    learnMore.style.color = "white";
-
-                    const icon = learnMore.querySelector("i");
-                    if (icon) {
-                        icon.style.backgroundColor = "black";
-                        icon.style.color = "white";
-                    }
-                }
-            });
+      // Custom cursor
+      document.addEventListener("mousemove", (e) => {
+        gsap.to(".cursor", {
+          x: e.clientX,
+          y: e.clientY,
+          duration: 0.5,
+          ease: "power2.out",
         });
+      });
+
+      // Hover effect for cursor
+      document.querySelectorAll("a, button, .elem").forEach((item) => {
+        item.addEventListener("mouseenter", () => {
+          gsap.to(".cursor", {
+            scale: 1.5,
+            duration: 0.3,
+          });
+        });
+        item.addEventListener("mouseleave", () => {
+          gsap.to(".cursor", {
+            scale: 1,
+            duration: 0.3,
+          });
+        });
+      });
+
+      // Animation for elements
+      gsap.registerPlugin(ScrollTrigger);
+
+      gsap.utils.toArray(".elem").forEach((elem) => {
+        gsap.fromTo(
+          elem,
+          { y: 100, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 1,
+            scrollTrigger: {
+              trigger: elem,
+              start: "top 80%",
+              toggleActions: "play none none none",
+            },
+          }
+        );
+      });
+
+      // Header animation
+      gsap.from("nav", {
+        y: -100,
+        opacity: 0,
+        duration: 1,
+        ease: "power2.out",
+      });
+
+      // Hero content animation
+      gsap.from(".center-part1 h1", {
+        y: 50,
+        opacity: 0,
+        duration: 1,
+        delay: 0.5,
+        ease: "power2.out",
+      });
+
+      gsap.from(".center-part1 p", {
+        y: 50,
+        opacity: 0,
+        duration: 1,
+        delay: 0.8,
+        ease: "power2.out",
+      });
+
+      gsap.from(".center-part2 img", {
+        scale: 0.8,
+        opacity: 0,
+        duration: 1.5,
+        delay: 1,
+        ease: "power2.out",
+      });
     </script>
-
-</body>
-
+  </body>
 </html>

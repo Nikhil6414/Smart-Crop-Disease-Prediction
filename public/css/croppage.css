@@ -1,0 +1,128 @@
+/* General reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #e1f5e0, #c8e6f5);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navbar */
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 70px;
+}
+nav h1 {
+  font-size: 55px;
+  gap: 40px;
+}
+nav i {
+  rotate: 45deg;
+  display: inline-block;
+  font-size: 55px;
+}
+.part2 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+}
+.part2 h4 {
+  font-size: 25px;
+}
+.part2 h4 a {
+  text-decoration: none;
+  color: #000;
+  cursor: pointer;
+}
+.part2 button {
+  border-radius: 2px solid black;
+  font-size: 35px;
+  color: black;
+  text-decoration: none;
+}
+.part2 button a {
+  color: black;
+  text-decoration: none;
+  font-size: 35px;
+  font-weight: 55px;
+}
+
+/* Center container */
+.center {
+  flex: 1;
+  display: flex;
+  flex-direction: column; /* stack heading + form */
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem; /* space between heading & form */
+}
+
+/* Heading above form */
+.center h2 {
+  text-align: center;
+  color: #2e7d32;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+/* Form box */
+.center form {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 400px;
+}
+
+/* Labels */
+form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+/* Inputs */
+form input[type="text"],
+form input[type="file"] {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1.5px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  margin-bottom: 1.2rem;
+  transition: border-color 0.3s;
+}
+
+form input[type="text"]:focus,
+form input[type="file"]:focus {
+  border-color: #2e7d32;
+}
+
+/* Button */
+form button {
+  width: 100%;
+  padding: 0.8rem;
+  background: #2e7d32;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+form button:hover {
+  background: #256428;
+}

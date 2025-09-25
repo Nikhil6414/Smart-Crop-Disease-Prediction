@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Farmer Chatbot</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary: #2e8b57;
+        --primary-light: #e8f5e9;
+        --secondary: #4682b4;
+        --accent: #32cd32;
+        --dark: #2c3e50;
+        --light: #f8f9fa;
+        --gray: #6c757d;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        width: 100%;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: url("https://thumbs.dreamstime.com/b/enhanced-agriculture-g-smart-farming-systems-284556150.jpg")
+          no-repeat center center/cover;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        padding: 20px;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 50px;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 15;
+      }
+
+      nav h1 i {
+        rotate: 45deg;
+        display: inline-block;
+        font-size: 60px;
+        color: var(--primary);
+      }
+
+      nav h1 {
+        font-size: 45px;
+        color: white;
+        text-shadow: 0 3px 6px rgba(0, 0, 0, 0.7);
+        font-weight: 700;
+      }
+
+      nav h4 a {
+        text-decoration: none;
+        color: white;
+        font-size: 22px;
+        font-weight: 600;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+        transition: color 0.3s;
+      }
+
+      nav h4 a:hover {
+        color: var(--primary-light);
+      }
+
+      nav button {
+        padding: 12px 20px;
+        font-size: 28px;
+        border-radius: 8px;
+        font-weight: 600;
+        border: none;
+        background: rgba(46, 139, 87, 0.7);
+        color: white;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      nav button:hover {
+        background: rgba(46, 139, 87, 0.9);
+        transform: translateY(-2px);
+      }
+
+      nav button a {
+        text-decoration: none;
+        color: white;
+      }
+
+      .container {
+        display: flex;
+        align-items: center;
+        gap: 35px;
+      }
+
+      .chat-container {
+        margin-top: 120px;
+        width: 100%;
+        max-width: 700px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .chatbox,
+      .controls {
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 20px;
+        padding: 25px;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .chatbox {
+        width: 100%;
+        height: 500px;
+        margin-bottom: 25px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding: 25px;
+      }
+
+      .message {
+        padding: 18px 22px;
+        border-radius: 18px;
+        max-width: 85%;
+        word-wrap: break-word;
+        animation: fadeIn 0.4s ease;
+        font-size: 18px;
+        line-height: 1.5;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(15px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .message.user {
+        align-self: flex-end;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 123, 255, 0.4),
+          rgba(70, 130, 180, 0.5)
+        );
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .message.bot {
+        align-self: flex-start;
+        background: linear-gradient(
+          135deg,
+          rgba(46, 139, 87, 0.4),
+          rgba(50, 205, 50, 0.4)
+        );
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .analysis-banner {
+        background: linear-gradient(
+          135deg,
+          rgba(46, 139, 87, 0.3),
+          rgba(50, 205, 50, 0.3)
+        );
+        border-radius: 18px;
+        padding: 25px;
+        margin-bottom: 25px;
+        border-left: 6px solid var(--primary);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        width: 100%;
+      }
+
+      .analysis-banner h3 {
+        color: white;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        font-size: 26px;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      .analysis-banner p {
+        color: #e8f5e9;
+        font-size: 20px;
+        margin-bottom: 18px;
+        line-height: 1.5;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+      }
+
+      .analysis-banner strong {
+        color: #ffffff;
+        font-weight: 600;
+      }
+
+      .analysis-btn {
+        background: rgba(255, 255, 255, 0.25);
+        color: white;
+        border: none;
+        padding: 15px 25px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 18px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .analysis-btn:hover {
+        background: rgba(255, 255, 255, 0.4);
+        transform: translateY(-2px);
+      }
+
+      .controls {
+        display: flex;
+        gap: 15px;
+        width: 100%;
+        padding: 20px;
+      }
+
+      h2 {
+        margin-bottom: 25px;
+        text-align: center;
+        color: white;
+        text-shadow: 0 3px 6px rgba(0, 0, 0, 0.7);
+        font-size: 36px;
+        font-weight: 700;
+      }
+
+      input,
+      button {
+        padding: 18px;
+        border-radius: 12px;
+        border: none;
+        outline: none;
+        font-size: 18px;
+      }
+
+      input {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.15);
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      input::placeholder {
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 18px;
+      }
+
+      .controls button {
+        background: rgba(46, 139, 87, 0.7);
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        min-width: 120px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .controls button:hover {
+        background: rgba(46, 139, 87, 0.9);
+        transform: translateY(-2px);
+      }
+
+      @media (max-width: 768px) {
+        nav {
+          padding: 15px 20px;
+          flex-direction: column;
+          gap: 15px;
+        }
+
+        nav h1 {
+          font-size: 32px;
+        }
+
+        .container {
+          gap: 15px;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        nav h4 a {
+          font-size: 18px;
+        }
+
+        .chat-container {
+          margin-top: 150px;
+        }
+
+        .chatbox {
+          height: 400px;
+          padding: 20px;
+        }
+
+        .message {
+          font-size: 16px;
+          padding: 15px 18px;
+        }
+
+        .controls {
+          flex-direction: column;
+        }
+
+        h2 {
+          font-size: 28px;
+        }
+
+        .analysis-banner {
+          padding: 20px;
+        }
+
+        .analysis-banner h3 {
+          font-size: 22px;
+        }
+
+        .analysis-banner p {
+          font-size: 18px;
+        }
+      }
+
+      /* Custom scrollbar */
+      .chatbox::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      .chatbox::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+      }
+
+      .chatbox::-webkit-scrollbar-thumb {
+        background: rgba(46, 139, 87, 0.5);
+        border-radius: 10px;
+      }
+
+      .chatbox::-webkit-scrollbar-thumb:hover {
+        background: rgba(46, 139, 87, 0.7);
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <h1><i class="ri-gemini-fill"></i>BitsBusteR</h1>
+      <div class="container">
+        <h4><a href="/signup">Signup</a></h4>
+        <h4><a href="/login">Login</a></h4>
+        <button><a href="/main">Explore</a></button>
+      </div>
+    </nav>
+
+    <div class="chat-container">
+      <h2>Farmer Assistant Chatbot</h2>
+
+      <% if (typeof analysis !== 'undefined' && analysis) { %>
+      <div class="analysis-banner">
+        <h3><i class="fas fa-seedling"></i> Crop Analysis Loaded</h3>
+        <p><strong>Crop:</strong> <%= analysis.cropName %></p>
+        <p><strong>Findings:</strong> <%= analysis.diseaseSummary %></p>
+        <button class="analysis-btn" onclick="askForAdvice()">
+          <i class="fas fa-lightbulb"></i> Get Expert Advice
+        </button>
+      </div>
+      <% } %>
+
+      <div class="chatbox" id="chatbox">
+        <% if (typeof analysis === 'undefined' || !analysis) { %>
+        <div class="message bot">
+          <i class="fas fa-robot"></i> Hello! I'm your farming assistant. How
+          can I help you with your crops today?
+        </div>
+        <% } %>
+      </div>
+
+      <div class="controls">
+        <input
+          type="text"
+          id="userInput"
+          placeholder="Ask about crops, diseases, or farming techniques..."
+        />
+        <button onclick="sendMessage()">
+          <i class="fas fa-paper-plane"></i> Send
+        </button>
+        <button onclick="startVoice()">
+          <i class="fas fa-microphone"></i> Voice
+        </button>
+      </div>
+    </div>
+
+    <script>
+      const chatbox = document.getElementById("chatbox");
+      let cropAnalysisData = <% if (typeof analysis !== 'undefined' && analysis) { %>
+        <%- JSON.stringify(analysis) %>
+      <% } else { %>
+        null
+      <% } %>;
+
+      function addMessage(content, sender) {
+        const msg = document.createElement("div");
+        msg.className = "message " + sender;
+        msg.innerHTML = content;
+        chatbox.appendChild(msg);
+        chatbox.scrollTop = chatbox.scrollHeight;
+      }
+
+      async function sendMessage() {
+        const input = document.getElementById("userInput");
+        const message = input.value.trim();
+        if (!message) return;
+
+        addMessage(message, "user");
+        input.value = "";
+
+        try {
+          const res = await fetch("/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message }),
+          });
+
+          const data = await res.json();
+          const reply = data.reply;
+
+          addMessage(reply, "bot");
+          speak(reply);
+        } catch (error) {
+          addMessage("Sorry, I'm having trouble connecting right now. Please try again.", "bot");
+        }
+      }
+
+      async function askForAdvice() {
+        if (!cropAnalysisData) {
+          addMessage("Please analyze a crop first to get advice.", "bot");
+          return;
+        }
+
+        // Create a prompt for the chatbot based on the analysis
+        const prompt = `I have analyzed my ${cropAnalysisData.cropName} crop and found: ${cropAnalysisData.diseaseSummary}. Please provide specific advice on how to treat these diseases and prevent them in the future. Give practical solutions that farmers can implement.`;
+
+        // Add the prompt to the chat
+        addMessage(`I need advice for my ${cropAnalysisData.cropName}: ${cropAnalysisData.diseaseSummary}`, "user");
+
+        try {
+          // Send to the chatbot
+          const res = await fetch("/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: prompt }),
+          });
+
+          const data = await res.json();
+          const reply = data.reply;
+
+          addMessage(reply, "bot");
+          speak(reply);
+        } catch (error) {
+          addMessage("Sorry, I'm having trouble getting advice right now. Please try again.", "bot");
+        }
+      }
+
+      function startVoice() {
+        if (!('SpeechRecognition' in window || 'webkitSpeechRecognition' in window)) {
+          addMessage("Voice recognition is not supported in your browser.", "bot");
+          return;
+        }
+
+        const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+        recognition.lang = "hi-IN";
+        recognition.start();
+
+        recognition.onresult = async (event) => {
+          const text = event.results[0][0].transcript;
+          addMessage(text, "user");
+
+          try {
+            const res = await fetch("/chat", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ message: text }),
+            });
+
+            const data = await res.json();
+            const reply = data.reply;
+
+            addMessage(reply, "bot");
+            speak(reply);
+          } catch (error) {
+            addMessage("Sorry, I'm having trouble processing your voice request.", "bot");
+          }
+        };
+
+        recognition.onerror = (event) => {
+          addMessage("Voice recognition error. Please try again.", "bot");
+        };
+      }
+
+      function speak(text) {
+        if ('speechSynthesis' in window) {
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = "hi-IN";
+          utterance.rate = 0.9;
+          speechSynthesis.speak(utterance);
+        }
+      }
+
+      // Auto-ask for advice if coming from result page with query parameter
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('askAdvice') === 'true' && cropAnalysisData) {
+        setTimeout(askForAdvice, 1500);
+      }
+
+      // Allow sending message with Enter key
+      document.getElementById("userInput").addEventListener("keypress", function(event) {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          sendMessage();
+        }
+      });
+    </script>
+  </body>
+</html>

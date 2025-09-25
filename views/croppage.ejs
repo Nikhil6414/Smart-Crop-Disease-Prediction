@@ -2,30 +2,396 @@
 <html>
   <head>
     <title>Crop Analysis</title>
-    <link rel="stylesheet" href="/crop.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary: #27ae60;
+        --primary-light: #e8f6ef;
+        --secondary: #3498db;
+        --dark: #2c3e50;
+        --gray: #7f8c8d;
+        --light-gray: #ecf0f1;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #f5f7f9 0%, #e8f6ef 100%);
+        color: var(--dark);
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 40px;
+        background-color: white;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        margin-bottom: 40px;
+      }
+
+      nav h1 {
+        color: var(--primary);
+        font-size: 1.8rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      nav h1 i {
+        font-size: 2rem;
+      }
+
+      .part2 {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+      }
+
+      .part2 h4 a {
+        color: var(--dark);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s;
+        position: relative;
+      }
+
+      .part2 h4 a:hover {
+        color: var(--primary);
+      }
+
+      .part2 h4 a::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background-color: var(--primary);
+        transition: width 0.3s;
+      }
+
+      .part2 h4 a:hover::after {
+        width: 100%;
+      }
+
+      nav button {
+        background-color: var(--primary);
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 500;
+        transition: background-color 0.3s, transform 0.2s;
+      }
+
+      nav button:hover {
+        background-color: #219653;
+        transform: translateY(-2px);
+      }
+
+      nav button a {
+        color: white;
+        text-decoration: none;
+      }
+
+      .center {
+        max-width: 700px;
+        margin: 0 auto;
+        background-color: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        text-align: center;
+      }
+
+      .center h2 {
+        color: var(--primary);
+        margin-bottom: 30px;
+        font-size: 2.2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .center h2 i {
+        font-size: 2.5rem;
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+      }
+
+      label {
+        text-align: left;
+        font-weight: 600;
+        color: var(--dark);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+
+      label i {
+        color: var(--primary);
+        font-size: 1.2rem;
+      }
+
+      input[type="text"],
+      input[type="file"] {
+        padding: 15px;
+        border: 2px solid var(--light-gray);
+        border-radius: 10px;
+        font-size: 1rem;
+        transition: border-color 0.3s, box-shadow 0.3s;
+        width: 100%;
+      }
+
+      input[type="text"]:focus,
+      input[type="file"]:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.2);
+      }
+
+      input[type="file"] {
+        padding: 12px;
+        background-color: var(--light-gray);
+        cursor: pointer;
+      }
+
+      input[type="file"]::file-selector-button {
+        background-color: var(--secondary);
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 6px;
+        margin-right: 15px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+      }
+
+      input[type="file"]::file-selector-button:hover {
+        background-color: #2980b9;
+      }
+
+      button[type="submit"] {
+        background-color: var(--primary);
+        color: white;
+        border: none;
+        padding: 15px;
+        border-radius: 10px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.3s, transform 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 10px;
+      }
+
+      button[type="submit"]:hover {
+        background-color: #219653;
+        transform: translateY(-2px);
+      }
+
+      .upload-container {
+        position: relative;
+      }
+
+      .upload-preview {
+        margin-top: 20px;
+        display: none;
+        max-width: 300px;
+        margin: 20px auto;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .upload-preview img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      @media (max-width: 768px) {
+        nav {
+          flex-direction: column;
+          gap: 20px;
+          padding: 20px;
+        }
+
+        .part2 {
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 15px;
+        }
+
+        .center {
+          padding: 30px 20px;
+        }
+
+        .center h2 {
+          font-size: 1.8rem;
+        }
+      }
+
+      .info-text {
+        background-color: var(--primary-light);
+        padding: 15px;
+        border-radius: 10px;
+        margin-top: 20px;
+        text-align: left;
+      }
+
+      .info-text h3 {
+        color: var(--primary);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .info-text ul {
+        padding-left: 20px;
+        margin-bottom: 10px;
+      }
+
+      .info-text li {
+        margin-bottom: 8px;
+      }
+    </style>
   </head>
   <body>
     <nav>
-      <h1><i class="ri-gemini-fill"></i>TechnovatE</h1>
+      <h1><i class="ri-gemini-fill"></i>BitsBusteR</h1>
+      <div class="part2">
+        <h4><a href="/about">About us</a></h4>
+        <h4><a href="/crop">Services</a></h4>
+        <h4><a href="/chat">Chatbot</a></h4>
+        <h4><a href="/signup">Signup</a></h4>
+        <button><a href="/">Home</a></button>
+      </div>
     </nav>
 
     <div class="center">
-      <h2>Upload Crop Image</h2>
-      <form action="/analyze" method="POST" enctype="multipart/form-data">
-        <label for="cropName">Crop Name:</label>
-        <input type="text" name="cropName" id="cropName" required />
+      <h2><i class="ri-plant-line"></i>Upload Crop Image</h2>
+      <form
+        action="/analyze"
+        method="POST"
+        enctype="multipart/form-data"
+        id="uploadForm"
+      >
+        <div>
+          <label for="cropName"><i class="ri-leaf-line"></i>Crop Name:</label>
+          <input
+            type="text"
+            name="cropName"
+            placeholder="Enter the Crop Name (e.g., Wheat, Rice, Corn)"
+            id="cropName"
+            required
+          />
+        </div>
 
-        <label for="cropImage">Upload Image:</label>
-        <input
-          type="file"
-          name="cropImage"
-          id="cropImage"
-          accept="image/*"
-          required
-        />
+        <div>
+          <label for="cropImage"
+            ><i class="ri-image-add-line"></i>Upload Image:</label
+          >
+          <input
+            type="file"
+            name="cropImage"
+            id="cropImage"
+            accept="image/*"
+            required
+          />
+        </div>
 
-        <button type="submit">Submit</button>
+        <div class="upload-preview" id="imagePreview">
+          <img id="previewImage" src="" alt="Image preview" />
+        </div>
+
+        <button type="submit">
+          <i class="ri-upload-cloud-line"></i>Analyze Crop
+        </button>
       </form>
+
+      <div class="info-text">
+        <h3><i class="ri-lightbulb-flash-line"></i>Tips for best results:</h3>
+        <ul>
+          <li>Take a clear, well-lit photo of the crop</li>
+          <li>Focus on leaves or areas showing signs of disease</li>
+          <li>Ensure the crop occupies most of the frame</li>
+          <li>Avoid blurry or dark images</li>
+        </ul>
+        <p>
+          Our AI will analyze your crop image for diseases and provide detailed
+          results.
+        </p>
+      </div>
     </div>
+
+    <script>
+      // Image preview functionality
+      const cropImageInput = document.getElementById("cropImage");
+      const imagePreview = document.getElementById("imagePreview");
+      const previewImage = document.getElementById("previewImage");
+
+      cropImageInput.addEventListener("change", function () {
+        const file = this.files[0];
+        if (file) {
+          const reader = new FileReader();
+
+          reader.addEventListener("load", function () {
+            previewImage.setAttribute("src", this.result);
+            imagePreview.style.display = "block";
+          });
+
+          reader.readAsDataURL(file);
+        } else {
+          imagePreview.style.display = "none";
+        }
+      });
+
+      // Form validation
+      const form = document.getElementById("uploadForm");
+      form.addEventListener("submit", function (e) {
+        const cropName = document.getElementById("cropName").value;
+        const cropImage = document.getElementById("cropImage").value;
+
+        if (!cropName.trim()) {
+          e.preventDefault();
+          alert("Please enter a crop name");
+          return;
+        }
+
+        if (!cropImage) {
+          e.preventDefault();
+          alert("Please select an image to upload");
+          return;
+        }
+      });
+    </script>
   </body>
 </html>
